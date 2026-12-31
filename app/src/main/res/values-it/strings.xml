@@ -1278,6 +1278,7 @@
     <string name="pixel_aspect_ratio_help">Cambia questa impostazione solo se i cerchi appaiono come ovali su questo schermo. Succede quando i pixel del pannello non sono quadrati. 10000 indica pixel quadrati.</string>
     <string name="enter_pixel_aspect_ratio_value">Proporzioni pixel x10000 (10000 = pixel quadrati)</string>
     <string name="cannot_open_settings">Impossibile aprire le impostazioni di sistema</string>
+    <string name="open_android_settings">Apri impostazioni Android</string>
     <string name="static_bssid_enter_value">Inserisci BSSID (XX:XX:XX:XX:XX:XX)</string>
     <string name="static_bssid_desc">Imposta a mano il BSSID del punto di accesso. Serve solo se nessuna fonte su questo dispositivo ne indica uno; il log elenca ogni fonte interrogata.</string>
     <string name="media_key_routing">Invia i tasti multimediali ad Android Auto</string>

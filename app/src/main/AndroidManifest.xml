@@ -19,6 +19,8 @@
         <package android:name="com.olaelectric.hmiclient" />
         <!-- Tengshi stock UI: asked to hand the speakers back after its car screen. -->
         <package android:name="com.ts.MainUI" />
+        <!-- Fallback of the "Open Android settings" button. -->
+        <package android:name="com.android.settings" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />

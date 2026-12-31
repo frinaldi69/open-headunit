@@ -763,6 +763,7 @@
     <string name="overlay_permission_description">To allow Open Headunit to open automatically when Bluetooth connects, please enable the \"Display over other apps\" permission on the next screen.</string>
     <string name="open_settings">Settings</string>
     <string name="cannot_open_settings">Could not open system settings</string>
+    <string name="open_android_settings">Open Android settings</string>
     <string name="right_hand_drive">Right-hand drive</string>
     <string name="right_hand_drive_description">Position the UI for a right-hand drive car.</string>
     <string name="right_hand_drive_help">Tells Android Auto that the driver sits on the right. This app\'s home screen also moves its main content to the right side. A change reaches Android Auto at the next connection.</string>

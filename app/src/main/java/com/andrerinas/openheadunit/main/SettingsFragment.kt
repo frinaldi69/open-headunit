@@ -197,7 +197,7 @@ class SettingsFragment : Fragment() {
         // Audio
         "enableAudioSink", "audioStreamSettings", "audioMatchingMode", "audioMatchingModeHint", "useAAudioOutput", "micSettings", "audioVolumeOffsets",
         // Info
-        "version", "about", "support"
+        "version", "about", "support", "androidSystemSettings"
     )
 
     // Local state to hold changes before saving
@@ -3511,6 +3511,12 @@ class SettingsFragment : Fragment() {
             }
         ))
 
+        items.add(SettingItem.ActionButton(
+            stableId = "androidSystemSettings",
+            textResId = R.string.open_android_settings,
+            onClick = { openAndroidSettings() }
+        ))
+
         // Add a dedicated Save button at the bottom if there are changes
         if (hasChanges) {
             items.add(SettingItem.ActionButton(
@@ -5936,6 +5942,25 @@ class SettingsFragment : Fragment() {
                     }
                 }
             }
+            }
+        }
+    }
+
+    /**
+     * Opens the main Android settings screen. Some head units do not answer the standard action,
+     * so the settings app itself is tried next.
+     */
+    private fun openAndroidSettings() {
+        try {
+            startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
+        } catch (e: Exception) {
+            try {
+                val launch = requireContext().packageManager.getLaunchIntentForPackage("com.android.settings")
+                    ?: throw e
+                startActivity(launch)
+            } catch (e2: Exception) {
+                AppLog.w("SettingsFragment: could not open the Android settings: ${e2.message}")
+                ToastUtils.showToast(requireContext(), R.string.cannot_open_settings, Toast.LENGTH_LONG, force = true)
             }
         }
     }
