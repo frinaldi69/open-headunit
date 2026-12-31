@@ -12,6 +12,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  EXPECTED_CERT_SHA256: f0ef03b4dac87d01e3e230931cb76945028912c069bc58411e3b5937a94d2282
+
 jobs:
   build:
     name: Assemble github debug APK
@@ -53,14 +56,19 @@ jobs:
           fi
           mkdir -p "$HOME/.android"
           printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode --ignore-garbage > "$HOME/.android/debug.keystore"
+          fingerprint=$(keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android | sed -n 's/.*SHA256: //p' | head -n 1 | tr -d ':' | tr 'A-F' 'a-f')
+          if [ "$fingerprint" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "::error::DEBUG_KEYSTORE_BASE64 does not hold the fixed key (incomplete or wrong paste)"
+            exit 1
+          fi
 
       - name: Build debug APK
-        run: ./gradlew :app:assembleGithubDebug --no-daemon --stacktrace
+        # The runner sets XDG_CONFIG_HOME, which can move the folder Gradle reads debug.keystore from.
+        run: ANDROID_USER_HOME="$HOME/.android" ./gradlew :app:assembleGithubDebug --no-daemon --stacktrace
 
       - name: Check the package name and the signing key
         env:
           EXPECTED_PACKAGE: com.tencent.qqmusiccar
-          EXPECTED_CERT_SHA256: f0ef03b4dac87d01e3e230931cb76945028912c069bc58411e3b5937a94d2282
         run: |
           tools="$ANDROID_HOME/build-tools/36.0.0"
           apks=(app/build/outputs/apk/github/debug/*.apk)
