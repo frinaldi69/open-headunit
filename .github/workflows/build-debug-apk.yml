@@ -63,7 +63,8 @@ jobs:
           EXPECTED_CERT_SHA256: f0ef03b4dac87d01e3e230931cb76945028912c069bc58411e3b5937a94d2282
         run: |
           tools="$ANDROID_HOME/build-tools/36.0.0"
-          apk=$(ls app/build/outputs/apk/github/debug/*.apk | head -n 1)
+          apks=(app/build/outputs/apk/github/debug/*.apk)
+          apk=${apks[0]}
           package=$("$tools/aapt2" dump packagename "$apk")
           certs=$("$tools/apksigner" verify --print-certs "$apk")
           echo "Package: $package"
