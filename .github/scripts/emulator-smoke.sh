@@ -3,7 +3,7 @@
 # projection screen. Fails if the app crashes, the projection screen does not load, or a class
 # or method is missing on this API level.
 set -u
-PKG=com.tencent.qqmusiccar
+PKG=com.leapmotor.openheadunit
 OUT=${SMOKE_OUT:-smoke}
 mkdir -p "$OUT"
 api=$(adb shell getprop ro.build.version.sdk | tr -d '\r')

@@ -68,7 +68,7 @@ jobs:
 
       - name: Check the package name and the signing key
         env:
-          EXPECTED_PACKAGE: com.tencent.qqmusiccar
+          EXPECTED_PACKAGE: com.leapmotor.openheadunit
         run: |
           tools="$ANDROID_HOME/build-tools/36.0.0"
           apks=(app/build/outputs/apk/github/debug/*.apk)
